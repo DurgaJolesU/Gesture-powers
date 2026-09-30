@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04050d">
+  <title>Gesture Powers</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Gesture Powers</h1>
+    <span id="status" class="chip" role="status" aria-live="polite">Camera off</span>
+  </header>
+
+  <main class="layout">
+    <!-- STAGE: video + effects canvas + HUD. This element is what goes full screen. -->
+    <section id="stage" class="stage">
+      <div id="viewport" class="viewport mirror">
+        <div id="placeholder" class="placeholder">
+          <p>Show a gesture to the camera to unleash a power.<br>No camera? Press ▶ on any power to preview it.</p>
+          <button id="btnStart" class="btn primary">Start camera</button>
+        </div>
+
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+
+        <div class="hud hud-tl"><span>FPS <b id="fps">--</b></span><span>AI <b id="aiFps">--</b></span></div>
+        <div id="hint" class="hint" role="alert"></div>
+        <div id="banner" class="banner"></div>
+
+        <div class="hud hud-bottom">
+          <div class="conf-head"><span id="confName">Show a hand</span><b id="confPct">0%</b></div>
+          <div class="bar"><i id="confBar"></i><u id="confTick"></u></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnCam" class="btn">Camera on</button>
+        <button id="btnFlip" class="btn">Flip camera</button>
+        <button id="btnFs" class="btn">Full screen</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <!-- POWER SELECTION PANEL (generated from powers.json) -->
+      <h2>Powers</h2>
+      <ul id="powerList" class="powers"></ul>
+
+      <!-- SETTINGS PANEL -->
+      <details class="settings" open>
+        <summary>Settings</summary>
+        <label class="row"><span>Confidence threshold</span><output id="oConf"></output>
+          <input id="sConf" type="range" min="70" max="98" step="1"></label>
+        <label class="row"><span>Stability (frames)</span><output id="oHold"></output>
+          <input id="sHold" type="range" min="1" max="6" step="1"></label>
+        <label class="row"><span>Volume</span><output id="oVol"></output>
+          <input id="sVol" type="range" min="0" max="100" step="5"></label>
+        <label class="row"><span>Effect quality</span>
+          <select id="sQuality"><option value="low">Low (faster)</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+        <label class="check"><input type="checkbox" id="cLm"> Show landmarks</label>
+        <label class="check"><input type="checkbox" id="cSkel"> Show skeleton</label>
+        <label class="check"><input type="checkbox" id="cSnd"> Sound effects</label>
+        <label class="check"><input type="checkbox" id="cShake"> Screen shake</label>
+        <label class="check"><input type="checkbox" id="cMirror"> Mirror view</label>
+        <button id="btnReset" class="btn">Reset settings</button>
+      </details>
+      <p class="tip">Keys: C camera · F full screen · M mute</p>
+    </aside>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

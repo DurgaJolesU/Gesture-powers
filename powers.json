@@ -1,0 +1,85 @@
+{
+  "_readme": [
+    "Each key under 'powers' is a GESTURE ID. 'template' describes the hand pose; 'effect' picks a class from effects.js.",
+    "Template keys (measured 0..1, target 1 = yes, 0 = no, value may be [target, weight]; unlisted keys are ignored):",
+    "  single hand: thumb, index, middle, ring, pinky (extension), pinch (thumb+index touching), up (thumb above wrist),",
+    "               apart / together / crossed (relationship between index and middle finger)",
+    "  two hands (set \"hands\": 2): heartThumbs, heartIndex (tips touching), heartHole (gap between thumb pair and index pair), heartUp",
+    "'sound' is a file path. Real audio at that path overrides the built-in synthesized sound when settings.useSoundFiles is true."
+  ],
+
+  "settings": {
+    "minConfidence": 0.9,
+    "holdFrames": 3,
+    "smoothing": 0.55,
+    "landmarkSmoothing": 0.65,
+    "maxHands": 2,
+    "quality": "medium",
+    "masterVolume": 0.85,
+    "useSoundFiles": false,
+    "visionBundleUrl": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+    "wasmPath": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+    "modelPath": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+  },
+
+  "powers": {
+    "spider": {
+      "emoji": "🤙", "gesture": "Spider", "name": "Spider Web", "hero": "Spider-Man",
+      "template": { "thumb": [1, 0.6], "middle": 0, "ring": 0, "pinky": 1 },
+      "effect": "web", "sound": "assets/sounds/web.wav", "color": "#ff2a4d", "cooldownMs": 900, "enabled": true
+    },
+    "open_palm": {
+      "emoji": "✋", "gesture": "Open Palm", "name": "Repulsor Blast", "hero": "Iron Man",
+      "template": { "thumb": [1, 0.5], "index": 1, "middle": 1, "ring": 1, "pinky": 1 },
+      "effect": "repulsor", "sound": "assets/sounds/repulsor.wav", "color": "#00d4ff", "cooldownMs": 1100, "enabled": true
+    },
+    "fist": {
+      "emoji": "✊", "gesture": "Fist", "name": "Hulk Smash", "hero": "Hulk",
+      "template": { "thumb": 0, "index": 0, "middle": 0, "ring": 0, "pinky": 0 },
+      "effect": "hulkSmash", "sound": "assets/sounds/hulk.wav", "color": "#55ff5a", "cooldownMs": 1600, "enabled": true
+    },
+    "point": {
+      "emoji": "☝️", "gesture": "One Finger", "name": "Lightning Strike", "hero": "Thor",
+      "template": { "index": 1, "middle": 0, "ring": 0, "pinky": 0 },
+      "effect": "thorLightning", "sound": "assets/sounds/thor.wav", "color": "#8fb8ff", "cooldownMs": 1200, "enabled": true
+    },
+    "victory": {
+      "emoji": "✌️", "gesture": "Victory", "name": "Magic Portal", "hero": "Doctor Strange",
+      "template": { "index": 1, "middle": 1, "ring": 0, "pinky": 0, "apart": 1 },
+      "effect": "portal", "sound": "assets/sounds/portal.wav", "color": "#ff9a1f", "cooldownMs": 2800, "enabled": true
+    },
+    "thumbs_up": {
+      "emoji": "👍", "gesture": "Thumbs Up", "name": "Shield Throw", "hero": "Captain America",
+      "template": { "thumb": 1, "index": 0, "middle": 0, "ring": 0, "pinky": 0, "up": 1 },
+      "effect": "shieldThrow", "sound": "assets/sounds/shield.wav", "color": "#3d7bff", "cooldownMs": 1500, "enabled": true
+    },
+    "ok": {
+      "emoji": "👌", "gesture": "OK Sign", "name": "Fireball", "hero": "Fire Mage",
+      "template": { "pinch": 1, "middle": 1, "ring": 1, "pinky": 1 },
+      "effect": "fireball", "sound": "assets/sounds/fireball.wav", "color": "#ff7a1a", "cooldownMs": 1500, "enabled": true
+    },
+    "cross": {
+      "emoji": "🤞", "gesture": "Cross Fingers", "name": "Ice Beam", "hero": "Frost Hero",
+      "template": { "index": 1, "middle": 1, "ring": 0, "pinky": 0, "crossed": [1, 2] },
+      "effect": "iceBeam", "sound": "assets/sounds/ice.wav", "color": "#9fe9ff", "cooldownMs": 1800, "enabled": true
+    },
+    "heart": {
+      "emoji": "🫶", "gesture": "Heart Hands", "name": "Heart Storm", "hero": "Two hands",
+      "hands": 2,
+      "template": { "heartThumbs": 1, "heartIndex": 1, "heartHole": 1, "heartUp": [1, 0.5] },
+      "effect": "heartBurst", "sound": "assets/sounds/heart.wav", "color": "#ff5aa0", "cooldownMs": 2800, "enabled": true
+    },
+    "gun": {
+      "emoji": "✍️", "gesture": "Two-Finger Gun", "name": "Laser Bullet", "hero": "Sharpshooter",
+      "template": { "index": 1, "middle": 1, "ring": 0, "pinky": 0, "thumb": [1, 0.5], "together": 1 },
+      "effect": "laserBullet", "sound": "assets/sounds/laser.wav", "color": "#ff2a3c", "cooldownMs": 1400, "enabled": true
+    },
+    "two_open_palms": {
+      "emoji": "🖐️🖐️", "gesture": "Two Open Palms", "name": "Energy Shield", "hero": "Both hands open",
+      "hands": 2, "mode": "sustain",
+      "template": { "bothOpen": 1, "heartIndex": [0, 0.5] },
+      "effect": "energyShield", "sound": "assets/sounds/energyshield.wav", "color": "#29e0ff",
+      "cooldownMs": 0, "repeat": false, "enabled": true
+    }
+  }
+}
